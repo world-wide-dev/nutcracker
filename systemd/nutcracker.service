@@ -1,0 +1,12 @@
+[Unit]
+Description=Nutcracker UPS shutdown controller
+After=network.target nut-server.service
+
+[Service]
+WorkingDirectory=/root
+ExecStart=/usr/local/sbin/nutcracker
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
