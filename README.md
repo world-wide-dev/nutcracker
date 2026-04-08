@@ -1,4 +1,4 @@
-### nutcracker
+# nutcracker
 
 A deterministic UPS-aware shutdown orchestrator for Proxmox environments.
 
@@ -10,21 +10,46 @@ The project focuses on predictable behavior, restart safety, and operational rel
 
 ### Version
 
-Current version: 1.0.0
+Current version: 1.1.0
 
 ---
 
-### Features
+### Changelog
 
-• Deterministic shutdown state machine
-• Dependency-aware VM shutdown ordering
-• Graceful → force escalation logic
-• UPS runtime-based decision making
-• Persistent state recovery after restart
-• Restart-safe execution model
-• UPS communication failure tolerance
-• Minimal runtime footprint
-• systemd-native operation
+#### v1.1.0
+- Added stage transition reason logging
+- Added outage duration reporting
+- Added VM shutdown event logging
+- Added health status file
+- Added OL debounce protection
+
+#### v1.0.0
+- Initial release
+- Deterministic shutdown state machine
+
+---
+
+### Core behavior
+
+- Deterministic shutdown state machine
+- Dependency-aware VM shutdown ordering
+- Graceful → force escalation logic
+- UPS runtime-based decision making
+- Persistent state recovery after restart
+- Restart-safe execution model
+- UPS communication failure tolerance
+- Minimal runtime footprint
+- systemd-native operation
+
+---
+
+### Observability
+
+- Stage transition reason logging
+- Outage duration reporting
+- VM shutdown event logging
+- Health status file (/run/nut/nutcracker.health)
+- Power restoration debounce protection
 
 ---
 
@@ -75,6 +100,9 @@ nutcracker was designed around reliability and predictable behavior:
 - Dependency-aware VM ordering
 - Minimal external dependencies
 - Fail-safe behavior on UPS communication loss
+- Clear operational logging for incident analysis
+- Deterministic failure behavior
+- Observability-first design
 
 ---
 
@@ -108,7 +136,7 @@ cd nutcracker
 Install:
 
 ```bash
-child +x ./install.sh
+chmod +x ./install.sh
 sudo ./install.sh
 ```
 
@@ -169,9 +197,16 @@ upsc ups@localhost
 
 Decisions are based on:
 
-• UPS status (OL / OB / LB) • Remaining runtime • Outage duration • VM shutdown progress
+- UPS status (OL / OB / LB) 
+- Remaining runtime 
+- Outage duration 
+- VM shutdown progress
 
 Unlike standard NUT shutdown handling, nutcracker does not rely on LOWBATT triggers. Instead it continuously evaluates system state to allow staged shutdown decisions.
+
+A runtime health snapshot is available at:
+
+`/run/nut/nutcracker.health`
 
 ---
 
@@ -180,12 +215,6 @@ Unlike standard NUT shutdown handling, nutcracker does not rely on LOWBATT trigg
 Tested against:
 
 • Short outages (<30 seconds) • Multi-minute outages • Runtime threshold transitions • UPS communication loss • Service restart during shutdown • VM dependency ordering
-
-Hardware tested:
-
-```
-APC BX950MI-FR UPS
-```
 
 ---
 
@@ -208,7 +237,7 @@ nutcracker intentionally runs as a standalone daemon rather than relying on NUT 
 
 Requires root privileges for VM and system operations.
 
-AI-assisted development tools (ChatGPT) were used for architecture discussion and troubleshooting. All implementation decisions and integration testing were reviewed during development.
+AI-assisted tools were used for architecture discussion and troubleshooting. All design decisions and validation were performed during development.
 
 ---
 
@@ -235,7 +264,7 @@ nutcracker/
 
 Personal infrastructure project, currently stable for single-node Proxmox environments.
 
-Version 1 focuses on deterministic shutdown behavior.
+Version 1 focuses on deterministic shutdown behavior and operational reliability.
 
 ---
 
@@ -245,7 +274,6 @@ Version 1 focuses on deterministic shutdown behavior.
 
 • Stage duration logging
 • VM shutdown timing metrics
-• Outage duration reporting
 
 ###### v2 ideas
 
